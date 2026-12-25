@@ -1,21 +1,21 @@
 
 # Free Fall Physics Simulator
 
-A Python-based physics simulator exploring free-fall motion through classical mechanics, mathematical modeling, and scientific visualization.
+A Python program that simulates free fall and plots the results.
 
 Developed by Nizar Ghalem; Pizza Nizar Engineering.
 
 ## Overview
 
-This project investigates the motion of an object released from rest under the influence of gravity. It combines fundamental physics equations with Python programming to simulate and visualize the evolution of height and speed over time.
+The program drops an object from rest and calculates its height and speed until it nears the ground. Then it plots both against time.
 
 ## Features
 
 - User-defined initial height
-- Automatic simulation termination near ground level
+- Stops automatically near ground level
 - Height and speed calculations
 - Time step of 0.01 seconds
-- Scientific visualization using Matplotlib
+- Graphs made with Matplotlib
 - Basic input validation
 
 ## Mathematical Model
@@ -79,15 +79,15 @@ The program generates two graphs:
 
 ## Learning Objectives
 
-This project was developed as an independent learning exercise to connect high school physics and mathematics with computational modeling.
+I built this project on my own to apply my high school physics and math in Python.
 
-Skills developed include:
+I practiced:
 
 - Python programming
 - Conditional statements and loops
-- Data storage and manipulation
+- Storing data in lists
 - Mathematical modeling
-- Scientific data visualization
+- Plotting data visualization
 - GitHub project documentation
 
 ## Future Improvements

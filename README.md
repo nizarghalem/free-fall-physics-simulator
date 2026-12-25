@@ -1,44 +1,88 @@
-
 # Free Fall Physics Simulator
 
-A Python program that simulates free fall and plots the results.
+Pizza Nizar Engineering ♡ | Version 2.0
 
-Developed by Nizar Ghalem; Pizza Nizar Engineering.
+A Python simulator that shows how gravity and quadratic air resistance affect a falling object.
 
-## Overview
+## Live Application
 
-The program drops an object from rest and calculates its height and speed until it nears the ground. Then it plots both against time.
+[Launch the interactive simulator](https://pizza-nizar-engineering.streamlit.app/)
+
+## Project Overview
+
+I built this project on my own to connect the physics and math I study with programming.
+
+The simulator compares free fall with and without quadratic air resistance. You can change the initial height, mass and drag coefficient to see how they affect fall time, impact speed and terminal velocity.
 
 ## Features
 
-- User-defined initial height
-- Stops automatically near ground level
-- Height and speed calculations
-- Time step of 0.01 seconds
-- Graphs made with Matplotlib
-- Basic input validation
+- Web interface built with Streamlit
+- Explicit Euler method for numerical integration
+- Results that update when you change the inputs
+- Height and speed graphs made with Matplotlib
+- Theoretical terminal velocity
+- Convergence test for the Euler method
+- Input limits and numerical safeguards
 
 ## Mathematical Model
 
-The simulation uses the following kinematic equations:
+Acceleration without air resistance:
 
-$$h(t) = h_0 - \frac{1}{2}gt^2$$
+$$a=g$$
 
-$$v(t) = gt$$
+Acceleration with quadratic air resistance:
 
-Where:
+$$a=g-\frac{k}{m}v^2$$
 
-- h(t): height at time t (m)
-- h₀: initial height (m)
-- g: gravitational acceleration (9.81 m/s²)
-- t: elapsed time (s)
-- v(t): speed (m/s)
+Terminal velocity:
 
-The theoretical time required to reach the ground is:
+$$v_{\mathrm{terminal}}=\sqrt{\frac{mg}{k}}$$
 
-$$t_f = \sqrt{\frac{2h_0}{g}}$$
+The explicit Euler method approximates height and speed step by step:
 
-## Installation
+$$h_{n+1}=h_n-v_n\Delta t$$
+
+$$v_{n+1}=v_n+a_n\Delta t$$
+
+## Simulation Results
+
+Parameters:
+
+- Initial height: 20 m
+- Mass: 0.1 kg
+- Drag coefficient: 0.02 kg/m
+- Gravitational acceleration: 9.81 m/s²
+
+| Metric | Without air resistance | With air resistance |
+|---|---:|---:|
+| Fall time | 2.03 s | 3.36 s |
+| Impact speed | 19.914 m/s | 7.003 m/s |
+
+The theoretical terminal velocity is about 7.004 m/s.
+
+In this example, air resistance increases the fall time by about 65.52% and reduces the impact speed by 64.83%.
+
+## Numerical Convergence Analysis
+
+To check the accuracy of the Euler method, I compare the simulated fall time without air resistance with the exact solution:
+
+$$t_{\mathrm{exact}}=\sqrt{\frac{2h_0}{g}}$$
+
+Relative error in percent:
+
+$$E=\frac{|t_{\mathrm{numerical}}-t_{\mathrm{exact}}|}{t_{\mathrm{exact}}}\times100$$
+
+The test uses five time steps, from 0.5 s down to 0.0001 s. A smaller time step generally gives a more accurate result but needs more calculations.
+
+## Technologies
+
+- Python
+- Matplotlib
+- Streamlit
+- GitHub
+- LaTeX
+
+## Installation and Usage
 
 Clone the repository:
 
@@ -47,72 +91,46 @@ git clone https://github.com/nizarghalem/free-fall-physics-simulator.git
 cd free-fall-physics-simulator
 ```
 
-Install the required dependency:
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the simulation:
+Launch the interactive application:
 
 ```bash
-python simulator.py
+streamlit run app.py
 ```
 
-## Example
+Run the convergence analysis:
 
-For an initial height of 5 meters, the theoretical fall duration is approximately 1.01 seconds.
+```bash
+python convergence_test.py
+```
 
-The program generates two graphs:
+## Limitations
 
-- Height versus time
-- Speed versus time
-
-### Height vs. Time
-
-![Height vs Time](height_vs_time.png)
-
-### Speed vs. Time
-
-![Speed vs Time](speed_vs_time.png)
-
-
-## Assumptions and Limitations
-
-- Air resistance is neglected.
 - Gravitational acceleration is constant.
-- Initial speed is zero.
-- Motion is restricted to one vertical dimension.
-- The exact ground-contact point is not included.
-- Non-numeric and non-finite inputs are not yet handled.
-
-## Learning Objectives
-
-I built this project on my own to apply my high school physics and math in Python.
-
-I practiced:
-
-- Python programming
-- Conditional statements and loops
-- Storing data in lists
-- Mathematical modeling
-- Plotting data visualization
-- GitHub project documentation
+- The drag coefficient is constant.
+- Motion is vertical only.
+- Objects start from rest.
+- Ground impact is approximated numerically.
+- The results have not been compared with real measurements.
 
 ## Future Improvements
 
-- Experimental validation using a falling ball
-- Comparison between theoretical and experimental results
-- Exact ground-contact calculation
-- Improved input validation
-- Interactive graphical interface
-
-## License
-
-This project is released under the MIT License.
+- Test the model against recorded falling objects
+- Use higher-order integration methods
+- Compare analytical and numerical solutions automatically
+- Detect the impact more precisely with interpolation
 
 ## Author
 
 Nizar Ghalem
 
-Pizza Nizar Engineering ♡
+I am a Moroccan high school student interested in applied mathematics, physics, computational modeling and engineering.
+
+## License
+
+This project is licensed under the MIT License.

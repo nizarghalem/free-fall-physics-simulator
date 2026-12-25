@@ -68,6 +68,15 @@ The program generates two graphs:
 - Height versus time
 - Speed versus time
 
+### Height vs. Time
+
+![Height vs Time](height_vs_time.png)
+
+### Speed vs. Time
+
+![Speed vs Time](speed_vs_time.png)
+
+
 ## Assumptions and Limitations
 
 - Air resistance is neglected.

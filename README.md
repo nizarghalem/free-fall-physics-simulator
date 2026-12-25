@@ -3,7 +3,7 @@
 
 A Python-based physics simulator exploring free-fall motion through classical mechanics, mathematical modeling, and scientific visualization.
 
-Developed by Nizar Ghalem — Pizza Nizar Engineering.
+Developed by Nizar Ghalem; Pizza Nizar Engineering.
 
 ## Overview
 
